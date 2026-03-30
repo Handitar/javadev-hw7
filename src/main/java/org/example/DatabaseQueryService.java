@@ -9,9 +9,9 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.IOException;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -40,9 +40,8 @@ public class DatabaseQueryService {
         List<MaxProjectCountClient> results = new ArrayList<>();
         String filePath = "find_max_projects_client.sql";
         try (Connection conn = Database.getInstance().getConnection();
-             Statement stmt = conn.createStatement()) {
-            String sql = readSqlFromFile(filePath);
-            try (ResultSet rs = stmt.executeQuery(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(readSqlFromFile(filePath))) {
+            try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     String name = rs.getString("NAME");
                     int projectCount = rs.getInt("PROJECT_COUNT");
@@ -59,9 +58,8 @@ public class DatabaseQueryService {
         List<Worker> results = new ArrayList<>();
         String filePath = "find_max_salary_worker.sql";
         try (Connection conn = Database.getInstance().getConnection();
-             Statement stmt = conn.createStatement()) {
-            String sql = readSqlFromFile(filePath);
-            try (ResultSet rs = stmt.executeQuery(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(readSqlFromFile(filePath))) {
+            try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     String name = rs.getString("NAME");
                     int salary = rs.getInt("SALARY");
@@ -78,9 +76,8 @@ public class DatabaseQueryService {
         List<LongestProject> results = new ArrayList<>();
         String filePath = "find_longest_project.sql";
         try (Connection conn = Database.getInstance().getConnection();
-             Statement stmt = conn.createStatement()) {
-            String sql = readSqlFromFile(filePath);
-            try (ResultSet rs = stmt.executeQuery(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(readSqlFromFile(filePath))) {
+            try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     int id = rs.getInt("ID");
                     int monthCount = rs.getInt("MONTH_COUNT");
@@ -97,9 +94,8 @@ public class DatabaseQueryService {
         List<YoungestEldestWorker> results = new ArrayList<>();
         String filePath = "find_youngest_eldest_workers.sql";
         try (Connection conn = Database.getInstance().getConnection();
-             Statement stmt = conn.createStatement()) {
-            String sql = readSqlFromFile(filePath);
-            try (ResultSet rs = stmt.executeQuery(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(readSqlFromFile(filePath))) {
+            try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     String type = rs.getString("TYPE");
                     String name = rs.getString("NAME");
